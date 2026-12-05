@@ -1,0 +1,6 @@
+Argentinien 2027 – Regenwaldreisen
+22 Seiten aus dem Original-PDF.
+index.html im Browser öffnen. Funktioniert auch ohne Internet.
+Computer: Doppelseiten, Pfeiltasten und Lupe.
+Handy: Einzelseiten, Wischen und Lupe mit Zoomtasten.
+Für GitHub Pages: index.html nach reisekataloge/argentinien/ hochladen.
