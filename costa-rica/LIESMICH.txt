@@ -1,0 +1,19 @@
+COSTA RICA 2027 – REGENWALDREISEN
+186 Seiten aus dem gelieferten PDF, in unveränderter Reihenfolge.
+
+GITHUB: BESTEHENDEN KATALOG ERSETZEN
+Im Hauptverzeichnis des Repository reisekataloge den Ordner costa-rica hochladen und gleichnamige Dateien ersetzen. Nicht innerhalb von costa-rica einen weiteren Ordner costa-rica anlegen.
+
+Die Teilpakete enthalten jeweils denselben Ordner costa-rica:
+Teil 1: index.html, diese Anleitung und Seiten 001–062.
+Teil 2: Seiten 063–124.
+Teil 3: Seiten 125–186.
+Für den Upload jeden Teil entpacken und den jeweiligen Ordner costa-rica ins Hauptverzeichnis ziehen. Die Teile 2 und 3 zuerst hochladen, Teil 1 zuletzt. Jeden Upload mit Commit changes abschliessen. Alternativ das Gesamtpaket entpacken und die Seiten in drei Gruppen hochladen, die index.html zuletzt.
+Die index.html bezieht alle Seiten aus dem Unterordner pages. Alle 186 Bilder müssen verfügbar sein. Alte zusätzliche Dateien können liegen bleiben; der neue Katalog verwendet nur diese 186 Bilder.
+
+BEDIENUNG
+Computer: Titelblatt, danach Doppelseiten, letzte Seite einzeln. Rechte Seite: vorwärts, linke Seite: zurück. Pfeiltasten und Schaltflächen funktionieren ebenfalls.
+Handy: Einzelseiten, Wischen nach links/rechts oder Schaltflächen. Kurzes Tippen auf die Seite blättert vorwärts; Zurück über Pfeil oder Wischen.
+Lupe: separater Knopf oben, Vergrössern/Verkleinern mit +/−, verschieben durch Scrollen. In der Lupe kann jede Seite einzeln aufgerufen werden.
+Seitenzahl: Zielseite eingeben und mit Enter bestätigen.
+Die Dateien funktionieren ohne externe JavaScript-Bibliotheken, auch lokal nach dem Entpacken.

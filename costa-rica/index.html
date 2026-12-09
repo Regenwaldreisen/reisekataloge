@@ -1,224 +1,38 @@
-
 <!doctype html>
-<html lang="de-CH">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Costa Rica – Reisekatalog 01/2027 | Regenwaldreisen</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c25"><title>Costa Rica 2027 · Regenwaldreisen</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#e9edf0;font-family:Arial,sans-serif;color:#203b34}
-header{background:#fff;text-align:center;padding:12px 10px}
-header strong{font-size:19px}
-header small{display:block;margin-top:4px;color:#60736c}
-.viewer{display:flex;justify-content:center;align-items:center;min-height:calc(100dvh - 145px);padding:12px}
-#book{margin:auto}
-.page{background:white}
-.page img{display:block;width:100%;height:100%;object-fit:fill}
-.controls{display:flex;justify-content:center;align-items:center;gap:15px;background:#fff;padding:12px;position:sticky;bottom:0}
-button{border:0;background:#176a51;color:white;border-radius:6px;padding:11px 20px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.35;cursor:default}
-#count{min-width:110px;text-align:center;font-size:14px}
-</style>
-<style>#rwZoomDialog{border:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#182420;color:#fff}
-#rwZoomDialog::backdrop{background:#182420}
-.rwZoom-tools{height:64px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px}
-.rwZoom-tools button{padding:10px 14px}
-#rwZoomLevel{min-width:48px;text-align:center}
-#rwZoomViewport{position:relative;height:calc(100dvh - 100px);overflow:auto;touch-action:none;cursor:grab;overscroll-behavior:contain}
-#rwZoomCanvas{display:flex;margin:auto;user-select:none}
-#rwZoomCanvas img{height:100%;min-width:0;flex:1;object-fit:fill;pointer-events:none}
-.rwZoom-hint{text-align:center;font-size:12px;height:36px;margin:0;padding:8px;color:#d8e5de}
-
-#rwZoomOpen{position:fixed;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:10000;background:#176a51;color:white;border:2px solid white;border-radius:24px;padding:12px 18px;min-height:44px;box-shadow:0 2px 9px #0005;font:bold 16px Arial,sans-serif;cursor:pointer}
-#rwZoomDialog .rwZoom-tools{height:auto;min-height:64px;flex-wrap:wrap}
-#rwZoomDialog{box-sizing:border-box;overflow:hidden;font:16px Arial,sans-serif}
-#rwZoomViewport{position:relative;height:auto;flex:1;min-height:0}
-#rwZoomDialog[open]{display:flex;flex-direction:column}
-#rwZoomCanvas img{max-width:none}
-#rwZoomDialog button{min-height:44px;background:#176a51;color:#fff;border:0;border-radius:6px;font:bold 14px Arial,sans-serif;cursor:pointer}
-#rwZoomDialog button:disabled{opacity:.4}
-#rwZoomDialog .rwZoom-hint{flex:none;height:auto;min-height:36px}
-</style><script>
-window.rwAttachZoom=function(flip,sources){
-if(document.getElementById("rwZoomOpen"))return;
-const holder=document.createElement("div");holder.innerHTML="<dialog id=\"rwZoomDialog\" tabindex=\"-1\" aria-label=\"Vergr\u00f6sserte Katalogseiten\">\n<div class=\"rwZoom-tools\">\n<button id=\"rwZoomOut\" aria-label=\"Verkleinern\">\u2212</button>\n<output id=\"rwZoomLevel\" aria-live=\"polite\">100%</output>\n<button id=\"rwZoomIn\" aria-label=\"Vergr\u00f6ssern\">+</button>\n<button id=\"rwZoomReset\">Einpassen</button>\n<button id=\"rwZoomClose\" aria-label=\"Zoom schliessen\">\u2715 Schliessen</button>\n</div>\n<div id=\"rwZoomViewport\"><div id=\"rwZoomCanvas\"></div></div>\n<p class=\"rwZoom-hint\">Ziehen zum Verschieben \u00b7 Zwei Finger oder + / \u2212 zum Zoomen</p>\n</dialog>\n";document.body.appendChild(holder);
-const button=document.createElement("button");button.id="rwZoomOpen";button.type="button";button.textContent="🔍 Lupe";button.setAttribute("aria-label","Aktuelle Katalogseiten vergrössern");document.body.appendChild(button);
-const rwZoomDialog=document.getElementById('rwZoomDialog');
-const rwZoomViewport=document.getElementById('rwZoomViewport');
-const rwZoomCanvas=document.getElementById('rwZoomCanvas');
-const rwZoomLevel=document.getElementById('rwZoomLevel');
-let rwZoomScale=1, baseWidth=0, baseHeight=0, pageCount=1;
-const pointers=new Map();
-function fitZoom(){
-  const first=rwZoomCanvas.querySelector('img');
-  const ratio=(first && first.naturalWidth ? first.naturalWidth/first.naturalHeight : 595/842)*pageCount;
-  baseHeight=Math.min(rwZoomViewport.clientHeight,rwZoomViewport.clientWidth/ratio);
-  baseWidth=baseHeight*ratio;
-  rwZoomScale=1;paintZoom();
-  rwZoomViewport.scrollLeft=0;rwZoomViewport.scrollTop=0;
-}
-function paintZoom(){
-  rwZoomCanvas.style.width=(baseWidth*rwZoomScale)+'px';
-  rwZoomCanvas.style.height=(baseHeight*rwZoomScale)+'px';
-  rwZoomLevel.textContent=Math.round(rwZoomScale*100)+'%';
-  document.getElementById('rwZoomOut').disabled=rwZoomScale<=1;
-  document.getElementById('rwZoomIn').disabled=rwZoomScale>=5;
-}
-function setZoom(value,x=rwZoomViewport.clientWidth/2,y=rwZoomViewport.clientHeight/2){
-  const old=rwZoomScale, oldLeft=rwZoomCanvas.offsetLeft, oldTop=rwZoomCanvas.offsetTop;
-  const cx=(rwZoomViewport.scrollLeft+x-oldLeft)/old;
-  const cy=(rwZoomViewport.scrollTop+y-oldTop)/old;
-  rwZoomScale=Math.max(1,Math.min(5,value));paintZoom();
-  rwZoomViewport.scrollLeft=rwZoomCanvas.offsetLeft+cx*rwZoomScale-x;
-  rwZoomViewport.scrollTop=rwZoomCanvas.offsetTop+cy*rwZoomScale-y;
-}
-function openZoom(){
-  if(rwZoomDialog.open)return;
-  const current=flip.getCurrentPageIndex();
-  const indices=[current];
-  const settings=flip.getSettings();
-  const isCover=settings.showCover && (current===0 || (sources.length%2===0 && current===sources.length-1));
-  if(flip.getOrientation()==='landscape' && !isCover && current+1<sources.length)indices.push(current+1);
-  pageCount=indices.length;rwZoomCanvas.replaceChildren();
-  for(const i of indices){
-    const img=document.createElement('img');img.src=sources[i];img.alt='Katalogseite '+(i+1);img.draggable=false;
-    img.addEventListener('load',()=>{if(rwZoomScale===1)fitZoom();},{once:true});rwZoomCanvas.appendChild(img);
-  }
-  rwZoomDialog.showModal();document.body.style.overflow='hidden';fitZoom();
-}
-document.getElementById('rwZoomOpen').addEventListener('click',openZoom);
-document.getElementById('rwZoomClose').addEventListener('click',()=>rwZoomDialog.close());
-rwZoomDialog.addEventListener('close',()=>{document.body.style.overflow='';pointers.clear();});
-document.getElementById('rwZoomIn').addEventListener('click',()=>setZoom(rwZoomScale*1.4));
-document.getElementById('rwZoomOut').addEventListener('click',()=>setZoom(rwZoomScale/1.4));
-document.getElementById('rwZoomReset').addEventListener('click',fitZoom);
-rwZoomViewport.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch')return;
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});rwZoomViewport.setPointerCapture(e.pointerId);
-});
-rwZoomViewport.addEventListener('pointermove',e=>{
-  if(!pointers.has(e.pointerId))return;
-  const before=[...pointers.values()];const previous=pointers.get(e.pointerId);
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});const after=[...pointers.values()];
-  if(after.length===2){
-    const distance=p=>Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
-    const d=distance(before);if(d<1)return;
-    const rect=rwZoomViewport.getBoundingClientRect();
-    setZoom(rwZoomScale*distance(after)/d,(after[0].x+after[1].x)/2-rect.left,(after[0].y+after[1].y)/2-rect.top);
-  }else if(after.length===1){
-    rwZoomViewport.scrollLeft-=e.clientX-previous.x;rwZoomViewport.scrollTop-=e.clientY-previous.y;
-  }
-});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])rwZoomViewport.addEventListener(event,e=>pointers.delete(e.pointerId));
-rwZoomViewport.addEventListener('wheel',e=>{
-  e.preventDefault();const rect=rwZoomViewport.getBoundingClientRect();
-  setZoom(rwZoomScale*Math.exp(-e.deltaY*.002),e.clientX-rect.left,e.clientY-rect.top);
-},{passive:false});
-rwZoomViewport.addEventListener('dblclick',e=>{
-  const rect=rwZoomViewport.getBoundingClientRect();setZoom(rwZoomScale>1?1:2,e.clientX-rect.left,e.clientY-rect.top);
-});
-window.addEventListener('resize',()=>{if(rwZoomDialog.open)fitZoom();});
-
-let touchState=null;
-const touchData=e=>Array.from(e.touches,t=>({x:t.clientX,y:t.clientY}));
-function gestureStart(e){e.preventDefault();touchState=touchData(e);}
-rwZoomViewport.addEventListener('touchstart',gestureStart,{passive:false});
-rwZoomViewport.addEventListener('touchmove',e=>{
- e.preventDefault();const now=touchData(e), old=touchState;touchState=now;
- if(!old || old.length!==now.length)return;
- if(now.length===2){
-  const dist=p=>Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),d=dist(old);
-  const rect=rwZoomViewport.getBoundingClientRect();
-  if(d>1)setZoom(rwZoomScale*dist(now)/d,(now[0].x+now[1].x)/2-rect.left,(now[0].y+now[1].y)/2-rect.top);
- }else if(now.length===1){rwZoomViewport.scrollLeft-=now[0].x-old[0].x;rwZoomViewport.scrollTop-=now[0].y-old[0].y;}
-},{passive:false});
-for(const event of ['touchend','touchcancel'])rwZoomViewport.addEventListener(event,e=>{touchState=touchData(e);},{passive:true});
-document.addEventListener('keydown',e=>{if(rwZoomDialog.open && e.key!=='Escape'){e.stopImmediatePropagation();}},{capture:true});
-
-};
-</script>
-</head>
-<body>
-<header>
-<strong>Costa Rica · Reisekatalog 01/2027</strong>
-<small>Regenwaldreisen – Reisen. Erleben. Entdecken.</small>
-</header>
-
-<main class="viewer">
-<div id="book"></div>
-</main>
-
-<nav class="controls">
-<button id="prev">← Zurück</button>
-<span id="count">Seite 1 / 167</span>
-<button id="next">Weiter →</button>
-</nav>
-
-<script src="page-flip.browser.js"></script>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:16px system-ui,sans-serif;background:#172c25;color:#f7f3e8}body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}h1{font-size:19px;margin:0}button,input{font:inherit}button{border:0;border-radius:8px;background:#f5efdf;color:#19392c;padding:10px 14px;cursor:pointer;min-height:42px}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #efc668;outline-offset:3px}.tools{display:flex;gap:8px}#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 14px;overflow:hidden}#book{position:relative;perspective:2200px;isolation:isolate;touch-action:pan-y;filter:drop-shadow(0 9px 18px #0006)}.page{position:absolute;top:0;height:100%;width:50%;background:white;overflow:hidden;user-select:none}.page.left{left:0}.page.right{left:50%}.page img{display:block;width:100%;height:100%;object-fit:fill;cursor:pointer;-webkit-user-drag:none}.page.empty{background:transparent}.page:not(.empty):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000000d,transparent 8%)}.page.left:not(.empty):after{background:linear-gradient(270deg,#00000016,transparent 9%)}.leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;z-index:5;pointer-events:none}.leaf.next{left:50%;transform-origin:left center}.leaf.prev{left:0;transform-origin:right center}.face{position:absolute;inset:0;background:white;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}.face img{width:100%;height:100%;display:block;object-fit:fill}.face.back{transform:rotateY(180deg)}.face:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,transparent 30%,transparent 75%,#0002)}.hold{z-index:4;pointer-events:none}nav{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 8px}input{width:64px;border:0;border-radius:6px;padding:9px;text-align:center}#range{min-width:85px;text-align:center;font-variant-numeric:tabular-nums}#status{text-align:center;font-size:12px;min-height:22px;color:#d1dacf}dialog{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#14261f;color:white;border:0;padding:0}dialog::backdrop{background:#000d}.zoomtools{height:66px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px}#zoomarea{height:calc(100% - 66px);overflow:auto;touch-action:pan-x pan-y pinch-zoom}#zoomimg{display:block;margin:auto;max-width:none}#zoomlabel{min-width:100px;text-align:center}.mobile .page{width:100%;left:0}.mobile .leaf{width:100%;left:0}.mobile .leaf.next{transform-origin:left center}.mobile .leaf.prev{transform-origin:right center}@media(max-width:650px){header{padding:8px 10px}h1{font-size:16px}button{padding:8px 10px}nav{gap:5px;padding:8px 4px}#stage{padding:4px}#range{min-width:58px;font-size:13px}.zoomtools{gap:4px}#zoomlabel{min-width:72px;font-size:13px}}
+</style></head><body>
+<header><h1>Costa Rica · 01/2027</h1><div class="tools"><button id="zoom" aria-label="Lupe öffnen">🔍 Lupe</button><button id="full" aria-label="Vollbild">⛶</button></div></header>
+<main id="stage"><div id="book" aria-label="Costa-Rica-Blätterkatalog"></div></main>
+<nav aria-label="Seitennavigation"><button id="first" aria-label="Erste Seite">«</button><button id="prev" aria-label="Zurückblättern">‹</button><label>Seite <input id="number" aria-label="Seite auswählen" type="number" min="1" max="186" value="1"></label><span id="range" aria-live="polite"></span><button id="next" aria-label="Weiterblättern">›</button><button id="last" aria-label="Letzte Seite">»</button></nav><div id="status" role="status">Zum Blättern auf die Seite klicken oder die Pfeile verwenden.</div>
+<dialog id="zoomdialog" aria-label="Seite vergrössern"><div class="zoomtools"><button id="zprev" aria-label="Vorherige Seite in Lupe">‹</button><button id="minus" aria-label="Verkleinern">−</button><span id="zoomlabel"></span><button id="plus" aria-label="Vergrössern">+</button><button id="znext" aria-label="Nächste Seite in Lupe">›</button><button id="close" aria-label="Lupe schliessen">Schliessen ✕</button></div><div id="zoomarea"><img id="zoomimg" alt="Vergrösserte Katalogseite"></div></dialog>
 <script>
 'use strict';
-
-const total = 167;
-const book = document.getElementById('book');
-const counter = document.getElementById('count');
-const prev = document.getElementById('prev');
-const next = document.getElementById('next');
-
-for(let i=1;i<=total;i++){
-  const page=document.createElement('div');
-  page.className='page';
-
-  const img=document.createElement('img');
-  img.src='pages/seite-'+String(i).padStart(2,'0')+'.jpg?v=20261122cr';
-  img.alt='Costa Rica – Seite '+i;
-  img.draggable=false;
-
-  page.appendChild(img);
-  book.appendChild(page);
-}
-
-const flip=new St.PageFlip(book,{
-  width:480,
-  height:679,
-  size:'stretch',
-  minWidth:180,
-  maxWidth:480,
-  minHeight:255,
-  maxHeight:679,
-  showCover:true,
-  usePortrait:true,
-  mobileScrollSupport:false,
-  drawShadow:true,
-  maxShadowOpacity:0.45,
-  flippingTime:850,
-  autoSize:true,
-  clickEventForward:true,
-  swipeDistance:25
-});
-
-window.rwAttachZoom(flip,Array.from(document.querySelectorAll('.page')).map(p=>p.querySelector('img').getAttribute('src')));
-flip.loadFromHTML(document.querySelectorAll('.page'));
-
-function update(){
-  const current=flip.getCurrentPageIndex();
-  counter.textContent='Seite '+(current+1)+' / '+total;
-  prev.disabled=current===0;
-  next.disabled=current>=total-1;
-}
-
-prev.addEventListener('click',()=>flip.flipPrev());
-next.addEventListener('click',()=>flip.flipNext());
-
-flip.on('flip',update);
-flip.on('init',update);
-
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight')flip.flipNext();
-  if(e.key==='ArrowLeft')flip.flipPrev();
-});
-
-update();
-</script>
-</body>
-</html>
+const TOTAL=186,$=id=>document.getElementById(id),book=$('book'),stage=$('stage');
+const src=n=>'pages/seite-'+String(n+1).padStart(3,'0')+'.jpg';
+let current=0,mobile=innerWidth<=650,busy=false,zoomIndex=0,zoomFactor=2,gesture=null,suppressClick=0;
+const cache=new Map();
+function imageFor(n){if(!cache.has(n)){let im=new Image();im.src=src(n);cache.set(n,im)}return cache.get(n)}
+async function ready(n){if(n===null)return;let im=imageFor(n);if(im.decode)await im.decode();else if(!im.complete)await new Promise((res,rej)=>{im.onload=res;im.onerror=rej});if(!im.naturalWidth)throw Error('Seite '+(n+1)+' fehlt')}
+function spread(n){if(mobile)return [n];if(n===0)return [null,0];if(n===TOTAL-1)return [n,null];return [n,n+1]}
+function normalize(n){n=Math.max(0,Math.min(TOTAL-1,Math.floor(n)||0));return !mobile&&n>0&&n<TOTAL-1&&n%2===0?n-1:n}
+function page(n,side){let el=document.createElement('div');el.className='page '+side+(n===null?' empty':'');if(n!==null){let img=new Image();img.src=src(n);img.alt='Costa Rica – Seite '+(n+1);img.draggable=false;el.append(img);el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',(mobile||side==='right'?'Weiterblättern':'Zurückblättern')+', Seite '+(n+1));el.onclick=()=>{if(Date.now()>suppressClick)turn(mobile||side==='right'?1:-1)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(mobile||side==='right'?1:-1)}}}return el}
+function render(){book.replaceChildren();spread(current).forEach((n,i)=>book.append(page(n,i===0&&!mobile?'left':'right')));$('number').value=current+1;let v=spread(current).filter(n=>n!==null);$('range').textContent=(v.length===2?(v[0]+1)+'–'+(v[1]+1):v[0]+1)+' / '+TOTAL;$('first').disabled=$('prev').disabled=busy||current===0;$('next').disabled=$('last').disabled=busy||current===TOTAL-1;try{history.replaceState(null,'','#seite-'+(current+1))}catch{};warm()}
+function warm(){const keep=new Set();for(let n=Math.max(0,current-3);n<=Math.min(TOTAL-1,current+5);n++){keep.add(n);imageFor(n)}for(const n of cache.keys())if(!keep.has(n))cache.delete(n)}
+function size(){mobile=innerWidth<=650;book.classList.toggle('mobile',mobile);let r=stage.getBoundingClientRect(),h=Math.max(80,r.height-16),w=Math.max(60,r.width-28),ratio=595/842,count=mobile?1:2;h=Math.min(h,w/(ratio*count));book.style.height=h+'px';book.style.width=h*ratio*count+'px'}
+async function jump(n){if(busy)return;current=normalize(n);render()}
+async function turn(dir){if(busy)return;let target=normalize(current+(dir>0?(mobile||current===0?1:2):-(mobile||current===1?1:2)));if(target===current)return;busy=true;let overlays=[];try{$('status').textContent='Seiten werden geladen …';$('next').disabled=$('prev').disabled=true;await Promise.all(spread(target).map(ready));let old=spread(current),next=spread(target),idx=mobile?0:dir>0?1:0,moving=old[idx];if(moving===null){current=target;render();return}
+let leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'next':'prev');const back=mobile?next[0]:dir>0?next[0]:next[1];for(const [cl,n] of [['front',moving],['back',back]]){let face=document.createElement('div');face.className='face '+cl;if(n!==null){let img=new Image();img.src=src(n);face.append(img)}leaf.append(face)}
+let hold=null;if(!mobile){let other=dir>0?0:1;hold=page(old[other],other===0?'left':'right');hold.classList.add('hold');hold.removeAttribute('tabindex');hold.removeAttribute('role')}
+current=target;render();if(hold){book.append(hold);overlays.push(hold)}book.append(leaf);overlays.push(leaf);$('status').textContent='';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let anim=leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(dir>0?-180:180)+'deg)'}],{duration:reduced?1:750,easing:'cubic-bezier(.35,.05,.25,1)',fill:'forwards'});await anim.finished;
+}catch(e){$('status').textContent='Die Seite konnte nicht geladen werden. Bitte prüfe, ob alle 186 JPG-Dateien hochgeladen sind.';console.error(e)}finally{overlays.forEach(e=>e.remove());busy=false;render();if(!$('status').textContent.includes('nicht geladen'))$('status').textContent='Zum Blättern auf die Seite klicken oder die Pfeile verwenden.'}}
+function updateZoom(){let base=Math.min(innerWidth-20,(innerHeight-80)*595/842);$('zoomimg').style.width=base*zoomFactor+'px';$('zoomlabel').textContent=(zoomIndex+1)+' · '+Math.round(zoomFactor*100)+' %';$('zprev').disabled=zoomIndex===0;$('znext').disabled=zoomIndex===TOTAL-1}
+function openZoom(n=current){zoomIndex=n;zoomFactor=2;$('zoomimg').src=src(zoomIndex);$('zoomdialog').showModal();updateZoom();$('zoomarea').scrollTop=0}
+function changeZoomPage(d){zoomIndex=Math.max(0,Math.min(TOTAL-1,zoomIndex+d));$('zoomimg').src=src(zoomIndex);$('zoomarea').scrollTop=0;updateZoom()}
+$('next').onclick=()=>turn(1);$('prev').onclick=()=>turn(-1);$('first').onclick=()=>jump(0);$('last').onclick=()=>jump(TOTAL-1);$('number').onchange=e=>jump(Number(e.target.value)-1);$('zoom').onclick=()=>openZoom();$('close').onclick=()=>$('zoomdialog').close();$('plus').onclick=()=>{zoomFactor=Math.min(6,zoomFactor+.5);updateZoom()};$('minus').onclick=()=>{zoomFactor=Math.max(1,zoomFactor-.5);updateZoom()};$('zprev').onclick=()=>changeZoomPage(-1);$('znext').onclick=()=>changeZoomPage(1);$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('status').textContent='Vollbild wird von diesem Browser nicht unterstützt.'}};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if($('zoomdialog').open){if(e.key==='ArrowRight')changeZoomPage(1);if(e.key==='ArrowLeft')changeZoomPage(-1);return}if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key))e.preventDefault();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if(e.key==='Home')jump(0);if(e.key==='End')jump(TOTAL-1)});
+book.addEventListener('touchstart',e=>{gesture=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});book.addEventListener('touchend',e=>{if(!gesture)return;let dx=e.changedTouches[0].clientX-gesture.x,dy=e.changedTouches[0].clientY-gesture.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressClick=Date.now()+500;turn(dx<0?1:-1)}gesture=null},{passive:true});
+window.addEventListener('resize',()=>{if(busy)return;size();current=normalize(current);render();if($('zoomdialog').open)updateZoom()});size();current=normalize(Number(location.hash.replace('#seite-',''))-1);render();
+</script></body></html>
