@@ -5,12 +5,12 @@
 </style></head><body>
 <header><h1>Costa Rica · 01/2027</h1><div class="tools"><button id="zoom" aria-label="Lupe öffnen">🔍 Lupe</button><button id="full" aria-label="Vollbild">⛶</button></div></header>
 <main id="stage"><div id="book" aria-label="Costa-Rica-Blätterkatalog"></div></main>
-<nav aria-label="Seitennavigation"><button id="first" aria-label="Erste Seite">«</button><button id="prev" aria-label="Zurückblättern">‹</button><label>Seite <input id="number" aria-label="Seite auswählen" type="number" min="1" max="186" value="1"></label><span id="range" aria-live="polite"></span><button id="next" aria-label="Weiterblättern">›</button><button id="last" aria-label="Letzte Seite">»</button></nav><div id="status" role="status">Zum Blättern auf die Seite klicken oder die Pfeile verwenden.</div>
+<nav aria-label="Seitennavigation"><button id="first" aria-label="Erste Seite">«</button><button id="prev" aria-label="Zurückblättern">‹</button><label>Seite <input id="number" aria-label="Seite auswählen" type="number" min="1" max="192" value="1"></label><span id="range" aria-live="polite"></span><button id="next" aria-label="Weiterblättern">›</button><button id="last" aria-label="Letzte Seite">»</button></nav><div id="status" role="status">Zum Blättern auf die Seite klicken oder die Pfeile verwenden.</div>
 <dialog id="zoomdialog" aria-label="Seite vergrössern"><div class="zoomtools"><button id="zprev" aria-label="Vorherige Seite in Lupe">‹</button><button id="minus" aria-label="Verkleinern">−</button><span id="zoomlabel"></span><button id="plus" aria-label="Vergrössern">+</button><button id="znext" aria-label="Nächste Seite in Lupe">›</button><button id="close" aria-label="Lupe schliessen">Schliessen ✕</button></div><div id="zoomarea"><img id="zoomimg" alt="Vergrösserte Katalogseite"></div></dialog>
 <script>
 'use strict';
-const TOTAL=186,$=id=>document.getElementById(id),book=$('book'),stage=$('stage');
-const src=n=>'pages/seite-'+String(n+1).padStart(3,'0')+'.jpg';
+const TOTAL=192,$=id=>document.getElementById(id),book=$('book'),stage=$('stage');
+const src=n=>'pages/2027-aktuell-'+String(n+1).padStart(3,'0')+'.jpg';
 let current=0,mobile=innerWidth<=650,busy=false,zoomIndex=0,zoomFactor=2,gesture=null,suppressClick=0;
 const cache=new Map();
 function imageFor(n){if(!cache.has(n)){let im=new Image();im.src=src(n);cache.set(n,im)}return cache.get(n)}
@@ -27,7 +27,7 @@ let leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'next':'pre
 let hold=null;if(!mobile){let other=dir>0?0:1;hold=page(old[other],other===0?'left':'right');hold.classList.add('hold');hold.removeAttribute('tabindex');hold.removeAttribute('role')}
 current=target;render();if(hold){book.append(hold);overlays.push(hold)}book.append(leaf);overlays.push(leaf);$('status').textContent='';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let anim=leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(dir>0?-180:180)+'deg)'}],{duration:reduced?1:750,easing:'cubic-bezier(.35,.05,.25,1)',fill:'forwards'});await anim.finished;
-}catch(e){$('status').textContent='Die Seite konnte nicht geladen werden. Bitte prüfe, ob alle 186 JPG-Dateien hochgeladen sind.';console.error(e)}finally{overlays.forEach(e=>e.remove());busy=false;render();if(!$('status').textContent.includes('nicht geladen'))$('status').textContent='Zum Blättern auf die Seite klicken oder die Pfeile verwenden.'}}
+}catch(e){$('status').textContent='Die Seite konnte nicht geladen werden. Bitte prüfe, ob alle 192 JPG-Dateien hochgeladen sind.';console.error(e)}finally{overlays.forEach(e=>e.remove());busy=false;render();if(!$('status').textContent.includes('nicht geladen'))$('status').textContent='Zum Blättern auf die Seite klicken oder die Pfeile verwenden.'}}
 function updateZoom(){let base=Math.min(innerWidth-20,(innerHeight-80)*595/842);$('zoomimg').style.width=base*zoomFactor+'px';$('zoomlabel').textContent=(zoomIndex+1)+' · '+Math.round(zoomFactor*100)+' %';$('zprev').disabled=zoomIndex===0;$('znext').disabled=zoomIndex===TOTAL-1}
 function openZoom(n=current){zoomIndex=n;zoomFactor=2;$('zoomimg').src=src(zoomIndex);$('zoomdialog').showModal();updateZoom();$('zoomarea').scrollTop=0}
 function changeZoomPage(d){zoomIndex=Math.max(0,Math.min(TOTAL-1,zoomIndex+d));$('zoomimg').src=src(zoomIndex);$('zoomarea').scrollTop=0;updateZoom()}
