@@ -163,7 +163,7 @@ document.addEventListener('keydown',e=>{if(rwZoomDialog.open && e.key!=='Escape'
 
 <nav class="controls">
 <button id="prev">← Zurück</button>
-<span id="count">Seite 1 / 168</span>
+<span id="count">Seite 1 / 169</span>
 <button id="next">Weiter →</button>
 
 </nav>
@@ -173,8 +173,8 @@ document.addEventListener('keydown',e=>{if(rwZoomDialog.open && e.key!=='Escape'
 <script>
 'use strict';
 
-const sourceTotal = 169;
-const total = 168;
+const sourceTotal = 170;
+const total = 169;
 const book = document.getElementById('book');
 const counter = document.getElementById('count');
 const prev = document.getElementById('prev');
@@ -186,7 +186,7 @@ for(let i=1;i<=sourceTotal;i++){
   page.className='page';
 
   const img=document.createElement('img');
-  img.src='pages/seite-'+String(i).padStart(2,'0')+'.jpg';
+  img.src='pages/seite-'+String(i).padStart(2,'0')+'.jpg?v=20261230za';
   img.alt='Südafrika – Seite '+i;
   img.draggable=false;
 
